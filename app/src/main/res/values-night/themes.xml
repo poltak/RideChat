@@ -1,0 +1,7 @@
+<resources>
+    <!-- The launch window appears before Compose draws. A light one would flash at night. -->
+    <style name="Theme.RideChat" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowSplashScreenBackground">@android:color/black</item>
+    </style>
+</resources>

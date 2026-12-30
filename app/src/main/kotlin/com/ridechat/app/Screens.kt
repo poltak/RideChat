@@ -2,6 +2,7 @@ package com.ridechat.app
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -37,7 +38,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.stringResource
@@ -203,12 +206,14 @@ private fun InviteCode(invite: String) {
     if (shown) {
         // One pixel per QR module. The image scales up without blur.
         val code = remember(invite) { BarcodeEncoder().encodeBitmap(invite, BarcodeFormat.QR_CODE, 0, 0).asImageBitmap() }
+        val paper = if (isSystemInDarkTheme()) Color(0xFF9E9E9E) else Color.White
         Image(
             code,
             contentDescription = stringResource(R.string.qr),
             filterQuality = FilterQuality.None,
-            // Scanners need a white edge, also in the dark theme.
-            modifier = Modifier.background(Color.White).padding(8.dp).size(240.dp),
+            // Scanners need a light edge around the code. In the dark theme, grey avoids glare at night.
+            colorFilter = ColorFilter.tint(paper, BlendMode.Multiply),
+            modifier = Modifier.background(paper).padding(8.dp).size(240.dp),
         )
         Text(stringResource(R.string.qr_help))
     }
