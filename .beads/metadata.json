@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "ridechat",
+  "project_id": "b642599e-7629-430a-9a82-b7a190c03ef8"
+}
