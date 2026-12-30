@@ -54,8 +54,8 @@
     <string name="name_help">Enter a name before you host or join. The other riders see it.</string>
     <string name="earbuds_help">Uses the microphone and speakers in your earbuds or headset. Best for riding. Connect them to this phone first.</string>
     <string name="phone_help">Uses this phone\'s own microphone and loudspeaker. Good for trying the app without earbuds, but too quiet for most rides.</string>
-    <string name="band_5_help">The radio channel that links the phones. Start with 5 GHz, because it does not get in the way of Bluetooth earbuds. If the ride does not start or riders keep dropping out, try 2.4 GHz.</string>
-    <string name="band_2_help">The radio channel that links the phones. 2.4 GHz works on more phones and may reach further. Bluetooth earbuds use it too, so voices may break up more.</string>
+    <string name="band_5_help">Clearer: Bluetooth earbuds do not use it, so they cannot get in the way. The signal fades sooner and bodies and pockets block it more. Start with this one.</string>
+    <string name="band_2_help">Usually reaches a bit further and gets past bodies and pockets better. Bluetooth earbuds use it too, so voices may break up more. Try this if riders drop out as they spread apart, or if the ride does not start.</string>
     <string name="band_join_help">Only the host\'s choice counts. Ignore this if you are joining.</string>
     <string name="host_start_help">One person in the group does this. Your phone then shows a code for the others to scan.</string>
     <string name="join_help">Everyone else does this. Point your camera at the code on the host\'s phone.</string>

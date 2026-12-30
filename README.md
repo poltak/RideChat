@@ -28,8 +28,8 @@ A rider who goes out of range rejoins without touching the phone. Two tones mark
 | --- | --- | --- |
 | Talk through: Earbuds | Uses the microphone and speakers in your earbuds or headset | Pick this for riding |
 | Talk through: Phone speaker | Uses the phone's own microphone and loudspeaker | Pick this to try the app without earbuds |
-| Wi-Fi band: 5 GHz | Links the phones on a channel that Bluetooth does not use | Start with this |
-| Wi-Fi band: 2.4 GHz | Works on more phones and may reach further, but shares its channel with Bluetooth earbuds | Try this if a ride does not start or riders keep dropping out |
+| Wi-Fi band: 5 GHz | Clearer, because Bluetooth earbuds do not use it. The signal fades sooner and bodies block it more | Start with this |
+| Wi-Fi band: 2.4 GHz | Usually reaches a bit further and gets past bodies better, but shares its channels with Bluetooth earbuds | Try this if riders drop out as they spread apart, or if a ride does not start |
 | Record a ride log | Saves your location and the voice quality every second, in a file on your phone | Leave it off, unless you want to test range |
 
 Only the host's Wi-Fi band counts. Riders who join use the host's choice.
