@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ride_voice_channel">Ride voice</string>
+    <string name="ride_voice_connecting">Connecting to the ride</string>
+    <string name="ride_voice_reconnecting">Out of range. Trying to rejoin</string>
+    <string name="ride_voice_waiting">Waiting for riders</string>
+    <plurals name="ride_voice_connected">
+        <item quantity="one">Talking with %d rider</item>
+        <item quantity="other">Talking with %d riders</item>
+    </plurals>
+    <string name="ride_voice_muted">Muted. %s</string>
+    <string name="ride_voice_no_headset">Voice is paused. Reconnect your earbuds</string>
+    <string name="ride_voice_in_call">Voice is paused for a phone call</string>
+    <string name="ride_voice_mute">Mute</string>
+    <string name="ride_voice_unmute">Unmute</string>
+    <string name="ride_voice_leave">Leave</string>
+</resources>
