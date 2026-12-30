@@ -12,15 +12,37 @@ It needs Android 13 or later. The [plan](docs/plan.md) describes the design and 
 
 A rider who goes out of range rejoins without touching the phone. Two tones mark the loss and the return. The notification has **Mute** and **Leave**. When the host leaves, the ride ends for everyone.
 
+## Options
+
+| Option | What it does | What to pick |
+| --- | --- | --- |
+| Talk through: Earbuds | Uses the microphone and speakers in your earbuds or headset | Pick this for riding |
+| Talk through: Phone speaker | Uses the phone's own microphone and loudspeaker | Pick this to try the app without earbuds |
+| Wi-Fi band: 5 GHz | Links the phones on a channel that Bluetooth does not use | Start with this |
+| Wi-Fi band: 2.4 GHz | Works on more phones and may reach further, but shares its channel with Bluetooth earbuds | Try this if a ride does not start or riders keep dropping out |
+| Record a ride log | Saves your location and the voice quality every second, in a file on your phone | Leave it off, unless you want to test range |
+
+Only the host's Wi-Fi band counts. Riders who join use the host's choice.
+
 ## Build
 
-Use JDK 17 or later and Android SDK 36.
+You need JDK 17 or later and the Android SDK with platform 36. On a Mac, `brew install openjdk@21` and Android Studio provide them. Run these from the project folder:
 
 ```sh
+export JAVA_HOME=/opt/homebrew/opt/openjdk@21
+export ANDROID_HOME=~/Library/Android/sdk
 ./gradlew :app:assembleDebug
 ```
 
-The APK is `app/build/outputs/apk/debug/app-debug.apk`.
+The app is then at `app/build/outputs/apk/debug/app-debug.apk`.
+
+To install it, turn on USB debugging on the phone, connect the cable and run:
+
+```sh
+$ANDROID_HOME/platform-tools/adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+You can also send the APK file to a phone and open it there. Android asks for permission to install apps from that source. If Android refuses the install because an older RideChat has a different signature, uninstall that one first.
 
 ## Test
 
