@@ -84,6 +84,7 @@ fun StartScreen(
         value = setup.name,
         onValueChange = { onSetup(setup.copy(name = it.take(MAX_NAME))) },
         label = { Text(stringResource(R.string.name)) },
+        supportingText = { Text(stringResource(R.string.name_help)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
@@ -92,12 +93,13 @@ fun StartScreen(
         stringResource(R.string.band),
         listOf(Band.GHZ_5 to stringResource(R.string.band_5), Band.GHZ_2_4 to stringResource(R.string.band_2)),
         setup.band,
+        stringResource(if (setup.band == Band.GHZ_5) R.string.band_5_help else R.string.band_2_help) + " " +
+            stringResource(R.string.band_join_help),
     ) { onSetup(setup.copy(band = it)) }
-    Text(stringResource(R.string.band_help), style = MaterialTheme.typography.bodySmall)
 
     val ready = setup.name.isNotBlank()
-    BigButton(stringResource(R.string.host), enabled = ready, onClick = onHost)
-    BigButton(stringResource(R.string.join), enabled = ready, onClick = onJoin)
+    BigButton(stringResource(R.string.host), stringResource(R.string.host_start_help), ready, onHost)
+    BigButton(stringResource(R.string.join), stringResource(R.string.join_help), ready, onJoin)
 
     Row(
         Modifier.fillMaxWidth().toggleable(setup.log, role = Role.Switch) { onSetup(setup.copy(log = it)) },
@@ -106,11 +108,16 @@ fun StartScreen(
     ) {
         Column(Modifier.weight(1f)) {
             Text(stringResource(R.string.log))
-            Text(stringResource(R.string.log_help), style = MaterialTheme.typography.bodySmall)
+            Help(stringResource(R.string.log_help))
         }
         Switch(checked = setup.log, onCheckedChange = null)
     }
-    if (hasLog) TextButton(onClick = onShareLog) { Text(stringResource(R.string.share_log)) }
+    if (hasLog) {
+        Column(Modifier.fillMaxWidth()) {
+            TextButton(onClick = onShareLog) { Text(stringResource(R.string.share_log)) }
+            Help(stringResource(R.string.share_log_help))
+        }
+    }
 }
 
 @Composable
@@ -163,7 +170,10 @@ fun RideScreen(
     }
 
     RouteChoice(state.route, onRoute)
-    BigButton(stringResource(if (state.muted) R.string.unmute else R.string.mute)) { onMuted(!state.muted) }
+    BigButton(
+        stringResource(if (state.muted) R.string.unmute else R.string.mute),
+        stringResource(if (state.muted) R.string.unmute_help else R.string.mute_help),
+    ) { onMuted(!state.muted) }
     OutlinedButton(
         onClick = { if (state.isHost) confirmEnd = true else onLeave() },
         enabled = state.phase != RidePhase.LEAVING,
@@ -242,11 +252,18 @@ private fun RouteChoice(route: AudioRoute, onRoute: (AudioRoute) -> Unit) = Choi
     stringResource(R.string.audio),
     listOf(AudioRoute.EARBUDS to stringResource(R.string.earbuds), AudioRoute.PHONE to stringResource(R.string.phone)),
     route,
+    stringResource(if (route == AudioRoute.EARBUDS) R.string.earbuds_help else R.string.phone_help),
     onRoute,
 )
 
 @Composable
-private fun <T> Choice(label: String, options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
+private fun <T> Choice(
+    label: String,
+    options: List<Pair<T, String>>,
+    selected: T,
+    help: String,
+    onSelect: (T) -> Unit,
+) {
     Column(Modifier.fillMaxWidth()) {
         Text(label, style = MaterialTheme.typography.labelLarge)
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
@@ -258,14 +275,25 @@ private fun <T> Choice(label: String, options: List<Pair<T, String>>, selected: 
                 ) { Text(text) }
             }
         }
+        Help(help)
     }
 }
 
 @Composable
-private fun BigButton(text: String, enabled: Boolean = true, onClick: () -> Unit) {
-    // Large enough for gloves.
-    Button(onClick, Modifier.fillMaxWidth().heightIn(min = 72.dp), enabled) {
-        Text(text, style = MaterialTheme.typography.titleLarge)
+private fun Help(text: String) = Text(
+    text,
+    style = MaterialTheme.typography.bodyMedium,
+    color = MaterialTheme.colorScheme.onSurfaceVariant,
+)
+
+@Composable
+private fun BigButton(text: String, help: String, enabled: Boolean = true, onClick: () -> Unit) {
+    Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(4.dp)) {
+        // Large enough for gloves.
+        Button(onClick, Modifier.fillMaxWidth().heightIn(min = 72.dp), enabled) {
+            Text(text, style = MaterialTheme.typography.titleLarge)
+        }
+        Help(help)
     }
 }
 
