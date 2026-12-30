@@ -4,6 +4,16 @@ RideChat is an Android app that lets 2 to 5 riders talk through their earbuds wi
 
 It needs Android 13 or later. The [plan](docs/plan.md) describes the design and the field test.
 
+## Install
+
+Open this link on each phone, download the APK and open it:
+
+**[Download the latest RideChat.apk](https://github.com/poltak/RideChat/releases/latest/download/RideChat.apk)**
+
+Android asks for permission to install apps from your browser. Everyone in a ride should use the same version. Later versions install over this one.
+
+If Android refuses the install, uninstall the RideChat that is already on the phone first. That happens once, when you change from a build made on a computer to a downloaded release.
+
 ## Use
 
 1. Everyone turns on Wi-Fi and connects their earbuds. Nobody needs to join a Wi-Fi network.
@@ -42,7 +52,13 @@ To install it, turn on USB debugging on the phone, connect the cable and run:
 $ANDROID_HOME/platform-tools/adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-You can also send the APK file to a phone and open it there. Android asks for permission to install apps from that source. If Android refuses the install because an older RideChat has a different signature, uninstall that one first.
+You can also send the APK file to a phone and open it there. Android asks for permission to install apps from that source.
+
+## Release
+
+Each push to `main` runs the tests and publishes a signed APK as a new [release](https://github.com/poltak/RideChat/releases). The [release workflow](.github/workflows/release.yml) does this, and nothing else is needed.
+
+It signs with the key in the repository secrets `RIDECHAT_KEYSTORE_BASE64` and `RIDECHAT_KEYSTORE_PASSWORD`. Keep a backup of that key. Without it, a new version cannot install over an old one.
 
 ## Test
 
@@ -65,3 +81,7 @@ python3 scripts/ride-log.py first.csv second.csv
 
 - `voice/` is a library with everything a ride needs except screens. Start with `RideVoice.kt`, which is its whole public API. Another app, such as my-own-maps, can include this module.
 - `app/` has the screens and the QR code.
+
+## Licenses
+
+The [license texts](app/src/main/assets/licenses) of the libraries are also inside the APK.
