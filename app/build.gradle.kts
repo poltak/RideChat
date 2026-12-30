@@ -4,6 +4,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// The release workflow sets these. A local debug build needs none of them.
+val buildNumber = System.getenv("RIDECHAT_BUILD_NUMBER")?.toInt() ?: 0
+val keystore: String? = System.getenv("RIDECHAT_KEYSTORE")
+
 android {
     namespace = "com.ridechat.app"
     compileSdk = 36
@@ -11,10 +15,26 @@ android {
         applicationId = "com.ridechat.app"
         minSdk = 33
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2.0"
-        // The phones use ARM64. The emulator can use x86_64.
-        ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
+        versionCode = 2 + buildNumber
+        versionName = "0.2.$buildNumber"
+    }
+    signingConfigs {
+        if (keystore != null) {
+            create("release") {
+                storeFile = file(keystore)
+                storePassword = System.getenv("RIDECHAT_KEYSTORE_PASSWORD")
+                keyAlias = "ridechat"
+                keyPassword = storePassword
+            }
+        }
+    }
+    buildTypes {
+        // Android phones use ARM64. An emulator can also use x86_64.
+        debug { ndk { abiFilters += listOf("arm64-v8a", "x86_64") } }
+        release {
+            ndk { abiFilters += "arm64-v8a" }
+            signingConfig = signingConfigs.findByName("release")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
