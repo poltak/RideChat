@@ -1,0 +1,4 @@
+<resources>
+    <style name="Theme.RideChat" parent="android:Theme.Material.Light.NoActionBar" />
+    <color name="icon_background">#1B5E4B</color>
+</resources>
